@@ -57,7 +57,7 @@ Codes d'anomalies principaux :
    - Cas directs (`link_type` = `censier_page` ou `index_reference`) : court-circuite la résolution probabiliste et copie directement `direct_target` dans `matched_act`.
 3. **Pré-scoring heuristique dans une fenêtre ±N actes (`--window`, défaut `30`)** :
    - normalisation linguistique (pliage accents, ligatures `æ`/`œ`, variantes médiévales `v`/`u`, `j`/`i`, `ph`/`f`, `th`/`t`) ;
-   - dictionnaire d'équivalences latin ↔ français (`latin_french_equiv.json` si présent à côté du script, sinon 41 entrées intégrées) ;
+   - dictionnaire d'équivalences latin ↔ français (`latin_french_equiv.json`, 467 695 entrées incluses à la racine du dépôt, fusionnées avec les 41 entrées intégrées) ;
    - pondération **IDF** des tokens rares dans le corpus (désactivable avec `--no-idf`) ;
    - proximité de page / rang d'acte ;
    - extraction d'une preuve textuelle (`citation_preuve`, `gemini_mot`, `occ_offset`) via `find_occurrence`.

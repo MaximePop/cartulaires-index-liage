@@ -47,6 +47,7 @@ Chaîne de scripts Python pour le **liage semi-automatique des index TEI vers le
 | `resolve.py` | **Étape 1** : extraction des renvois d'index TEI, scoring heuristique (fenêtre glissante, IDF, proximité de page, équivalences latin/français), scoring LLM optionnel (`--llm`), affectation globale hongroise (`scipy.optimize.linear_sum_assignment`), fallback global. |
 | `assess.py` | **Étape 2** : évaluation par LLM (notes 1–5) et proposition de correction, exécution multi-workers, déduplication de collisions, détection `FALSE_MULTIREF`, modes `--report-only`, `--preflag-only`, `--review-pages` et `--global-search`. |
 | `extract_python.py` | Extracteur/préparateur TEI autonome (injection d'`xml:id`, export CSV d'index, réinjection de `@target`). |
+| `latin_french_equiv.json` | Dictionnaire d'équivalences latin ↔ français (~31 Mio, 467 695 entrées) chargé automatiquement au démarrage par `resolve.py`. |
 
 ### Réparations déterministes, réinjection XML et utilitaires
 | Fichier | Rôle |
@@ -85,7 +86,7 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-> **Note sur `latin_french_equiv.json`** : `resolve.py` cherche optionnellement un fichier `latin_french_equiv.json` (~32 Mo, non inclus dans ce dépôt) dans son répertoire. En son absence, le script fonctionne normalement en se repliant sur son dictionnaire intégré de 41 équivalences de base (avec toutefois une précision réduite sur les vedettes françaises face aux actes latins — voir [LIMITES_ET_BUGS_CONNUS.md](LIMITES_ET_BUGS_CONNUS.md#10-dépendance-au-dictionnaire-latin_french_equivjson-hors-dépôt-et-scripts-exclus)).
+> **Note sur `latin_french_equiv.json`** : le dictionnaire d'équivalences latin ↔ français (`latin_french_equiv.json`, ~31 Mio, 467 695 entrées) est inclus à la racine du dépôt et chargé automatiquement à l'import par `resolve.py` (ce qui ajoute quelques secondes au démarrage, même pour `--help`). En son absence, `resolve.py` se replie sur 41 équivalences codées en dur (voir [LIMITES_ET_BUGS_CONNUS.md](LIMITES_ET_BUGS_CONNUS.md#10-dictionnaire-latin_french_equivjson-et-scripts-historiques-exclus)).
 
 ### 2. Configurer le backend LLM (si utilisé)
 

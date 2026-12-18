@@ -15,7 +15,6 @@ venv/
 *.csv
 *.bak*
 *_assessment.txt
-latin_french_equiv.json
 
 # OS / IDE
 .DS_Store

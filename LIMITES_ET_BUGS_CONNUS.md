@@ -145,12 +145,12 @@ D'un cartulaire à l'autre (et parfois au sein d'un même volume), les conventio
 
 ---
 
-## 10. Dépendance au dictionnaire `latin_french_equiv.json` (hors dépôt) et scripts exclus
+## 10. Dictionnaire `latin_french_equiv.json` et scripts historiques exclus
 
 ### Dictionnaire `latin_french_equiv.json`
-- `resolve.py` (l. 372–409) charge à l'import `latin_french_equiv.json` (~32 Mo) s'il se trouve dans le même dossier. Ce fichier volumineux n'est pas versionné dans ce dépôt GitHub.
-- Sans ce fichier, `resolve.py` fonctionne (et démarre même nettement plus vite, car le chargement des 32 Mo à l'import ajoutait > 10 s au démarrage), mais n'utilise que ses **41 équivalences codées en dur** : la couverture heuristique sur les paires *vedette française ↔ texte latin* s'en trouve réduite (le recours au `--llm` ou à un `assess.py` compense en partie).
-- Si vous disposez du fichier `latin_french_equiv.json` en interne, placez-le simplement à la racine du dépôt à côté de `resolve.py` (il est déjà listé dans `.gitignore`).
+- `resolve.py` (l. 372–409) charge à l'import `latin_french_equiv.json` (~31 Mio, 467 695 entrées), inclus à la racine du dépôt.
+- **Point d'attention** : ce chargement se fait **au niveau module dès l'import** (avant le parsing des arguments CLI), ce qui ajoute quelques secondes à chaque lancement de `resolve.py` (y compris `python resolve.py --help`). De plus, le dictionnaire contient de nombreuses formes historiques issues d'extractions automatiques (dont certaines bruyantes ou contextuelles) : il aide sur les paires *vedette française ↔ texte latin* mais ne remplace pas la vérification des formes fléchies rares.
+- Si vous supprimez ou déplacez ce fichier, `resolve.py` continue de fonctionner en se repliant sur ses 41 équivalences codées en dur.
 
 ### Anciens scripts volontairement exclus de ce dépôt
 Pour éviter qu'ils ne soient relancés par erreur, plusieurs scripts expérimentaux ou obsolètes ont été **volontairement écartés** de ce dépôt :
