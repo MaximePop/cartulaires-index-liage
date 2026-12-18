@@ -1,0 +1,12 @@
+# Dépendances Python du pipeline cartulaires-index-liage
+# Installation : pip install -r requirements.txt
+
+lxml>=5.0.0
+numpy>=1.26.0
+pandas>=2.1.0
+requests>=2.31.0
+scipy>=1.11.0
+
+# Optionnel : uniquement nécessaire si vous utilisez --backend gemini
+# (Google AI Studio dans resolve.py, Vertex AI dans assess.py)
+google-genai>=1.0.0
